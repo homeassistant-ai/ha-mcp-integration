@@ -180,7 +180,8 @@ the info handshake carries no capability entry:
   ``EventProcessor`` with the REST flags (``timestamp=False`` ISO ``when``,
   ``include_entity_name=True``) and the ``logbook/get_events`` filter set
   (``entity_ids`` / ``device_ids`` / ``context_id``), so names, context fields
-  and row shape come from Core itself. The recorder read AND the result
+  and row shape come from Core itself; ``action_calls`` reads Core's action-call
+  view, and ``page`` one bounded recorder page. The recorder read AND the result
   encoding run in the async prep (Core's own approach for this command), so
   the handler sends finished bytes instead of encoding on the event loop; the
   server's ``ha_get_logs`` logbook source prefers this command and keeps
@@ -406,17 +407,23 @@ from .. import (
     config_keys,
     config_references,
     core_contract,
+    core_log_records,
+    core_log_window,
     dashboard_cards_ws,
     energy_suggestions,
     entity_restore,
+    fault_log,
     flow_format,
     flow_outline,
     flow_record,
     helper_collections,
     history_page,
     loaded_config,
+    log_time_window,
     recorder_status,
     scene_editor,
+    supervisor_log,
+    system_log_entries,
     todo_items,
     update_entities,
 )
@@ -623,6 +630,12 @@ def _command_specs() -> list[tuple[dict[Any, Any], Any, Any]]:
         *dashboard_cards_ws.command_specs(vol),
         *_oauth_callback_specs(),
         *history_page.command_specs(vol),
+        *fault_log.command_specs(vol),
+        *system_log_entries.command_specs(vol),
+        *core_log_window.command_specs(vol),
+        *core_log_records.command_specs(vol),
+        *supervisor_log.command_specs(vol),
+        *log_time_window.command_specs(vol),
     ]
 
 
