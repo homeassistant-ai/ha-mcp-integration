@@ -8,9 +8,9 @@ which syncs this repository automatically.
 - **Stable**: install the latest release from the Home Assistant
   **Marketplace** (default).
 - **Development**: turn on the **Pre-release** switch on this repository's
-  Marketplace device to receive `-dev.N` pre-release builds. Their new
-  features may require a newer server and only become fully usable with the
-  next stable release. To install a specific build, open the repository menu,
+  Marketplace device to receive `-dev.N` pre-release builds. A server that
+  runs outside the integration (app (add-on), Docker or standalone) has to be
+  the same build. To install a specific build, open the repository menu,
   select **Refresh information**, then **Install another version**. Turn the
   switch off again to return to stable releases.
 - The Marketplace checks a custom repository like this one for updates in the
@@ -32,7 +32,7 @@ this mirror carries no hand-made changes.
   <!-- mcp-name: io.github.homeassistant-ai/ha-mcp -->
 
   <p align="center">
-    <img src="https://img.shields.io/badge/tools-84-blue" alt="84 Tools">
+    <img src="https://img.shields.io/badge/tools-85-blue" alt="85 Tools">
     <a href="https://github.com/homeassistant-ai/ha-mcp/releases"><img src="https://img.shields.io/github/v/release/homeassistant-ai/ha-mcp" alt="Release"></a>
     <a href="https://github.com/homeassistant-ai/ha-mcp/actions/workflows/e2e-tests.yml"><img src="https://img.shields.io/github/actions/workflow/status/homeassistant-ai/ha-mcp/e2e-tests.yml?branch=master&label=E2E%20Tests" alt="E2E Tests"></a>
     <a href="https://github.com/homeassistant-ai/ha-mcp/blob/master/LICENSE"><img src="https://img.shields.io/github/license/homeassistant-ai/ha-mcp.svg" alt="License"></a>
@@ -199,7 +199,7 @@ If the original entry has been deleted, restore recreates the helper and reports
 <details>
 <!-- TOOLS_TABLE_START -->
 
-<summary><b>Complete Tool List (84 tools)</b></summary>
+<summary><b>Complete Tool List (85 tools)</b></summary>
 
 | Category | Tools |
 |----------|-------|
@@ -227,7 +227,7 @@ If the original entry has been deleted, restore recreates the helper and reports
 | **Scenes** | `ha_config_get_scene`, `ha_config_remove_scene`, `ha_config_set_scene` |
 | **Scripts** | `ha_config_get_script`, `ha_config_remove_script`, `ha_config_set_script` |
 | **Search & Discovery** | `ha_get_overview`, `ha_get_state`, `ha_search` |
-| **Service & Device Control** | `ha_call_event`, `ha_call_service`, `ha_list_services` |
+| **Service & Device Control** | `ha_call_assist`, `ha_call_event`, `ha_call_service`, `ha_list_services` |
 | **System** | `ha_config_get_yaml` *(beta)*, `ha_config_set_yaml` *(beta)*, `ha_manage_backup`, `ha_manage_custom_tool` *(beta)*, `ha_manage_security_policy`, `ha_manage_theme`, `ha_manage_updates`, `ha_reload_core`, `ha_restart` |
 | **Todo Lists** | `ha_get_todo`, `ha_remove_todo_item`, `ha_set_todo_item` |
 | **Utilities** | `ha_eval_template`, `ha_report_issue` |
@@ -246,8 +246,8 @@ Strict best-practices mode, on by default, blocks `ha_call_service`,
 settings page lists these tools under **Strict best-practices mode**; untick one
 to use it without the key.
 
-Use `ha_get_system_health(include="zha_network")` for signal readings or
-`include="zha_network_full"` for complete device records. With `ha_mcp_tools`,
+Use `ha_get_system_health(include=["zha_network"])` for signal readings or
+`include=["zha_network_full"]` for complete device records. With `ha_mcp_tools`,
 the ZHA, Z-Wave (`zwave_network`) and Matter (`matter_network`) sections show
 the first enabled, non-ignored config entry as Home Assistant lists it, and read
 the radio only while that entry is loaded. An entry that is not loaded comes
